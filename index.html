@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика — День 2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #faf9f6;
+    color: #1a1a1a;
+    line-height: 1.7;
+    padding: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .day-badge {
+    background: #1a1a1a;
+    color: #faf9f6;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .topic {
+    background: #fff;
+    border: 1px solid #e5e5e0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  }
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .topic-num {
+    background: #f0ede6;
+    color: #4a4a4a;
+    font-size: 13px;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .topic-title {
+    font-size: 18px;
+    font-weight: normal;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+  .topic-meta {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+  }
+  .topic-body {
+    font-size: 15px;
+    color: #333;
+  }
+  .formula-box {
+    background: #f9f9f6;
+    border-left: 3px solid #1a1a1a;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 15px;
+  }
+  .task-card {
+    background: #fafaf9;
+    border: 1px dashed #d1cfc8;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  .task-title {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+  .step {
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .step-calc {
+    font-family: monospace;
+    font-size: 15px;
+    background: #f1f0ea;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .answer-box {
+    font-size: 15px;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+  }
+  .divider {
+    height: 1px;
+    background: #e5e5e0;
+    margin: 24px 0;
+  }
+  .try-task {
+    background: #f4f6f8;
+    border-left: 3px solid #5c7cfa;
+    padding: 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+  .hint {
+    background: #fff9db;
+    border-left: 3px solid #fab005;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  ul {
+    margin-left: 20px;
+    margin-top: 8px;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="day-badge">День 2</div>
+  <h1>Давление и Гидростатика</h1>
+  <div class="subtitle">Изучаем давление твёрдых тел, законы жидкостей, газов и силу Архимеда.</div>
+
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-num">1</div>
+      <div>
+        <div class="topic-title">Давление твёрдых тел</div>
+        <div class="topic-meta">Зависимость от силы и площади опоры</div>
+      </div>
+    </div>
+    <div class="topic-body">
+      Давление показывает силу, приходящуюся на каждый квадратный метр поверхности. Если площадь маленькая — давление огромное (поэтому нож острый, а у трактора широкие гусеницы).
+      
+      <div class="formula-box">
+        <b>p = F ÷ S</b><br>
+        • <b>p</b> — давление (Па)<br>
+        • <b>F</b> — перпендикулярная сила давления или вес <b>P = m·g</b> (Н)<br>
+        • <b>S</b> — общая площадь соприкосновения (м²)
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 1. Брусок на столе (поиск площади)</div>
+        <p style="margin-bottom:12px;">Деревянный брусок массой 2,4 кг имеет размеры: длина 30 см, ширина 20 см, высота 10 см. Какое минимальное давление он может оказывать на стол?</p>
+        
+        <div class="step">
+          <div class="step-title">Логика:</div>
+          Чтобы давление было <b>минимальным</b>, брусок нужно положить на самую большую грань (максимальная площадь <b>S</b>). Это грань с длиной и шириной.
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 1: Сила давления</div>
+          <div class="step-calc">F = m · g = 2,4 · 10 = 24 Н</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 2: Площадь в м²</div>
+          Переводим стороны в метры: 30 см = 0,3 м; 20 см = 0,2 м.<br>
+          <div class="step-calc">S = 0,3 · 0,2 = 0,06 м²</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 3: Расчёт давления</div>
+          <div class="step-calc">p = 24 ÷ 0,06 = 400 Па</div>
+        </div>
+        <div class="answer-box">
+          Ответ: <b>400 Па</b>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 2. Человек на льду</div>
+        <p style="margin-bottom:12px;">Мальчик массой 50 кг стоит на льду. Площадь подошв его обуви равна 300 см². Провалится ли он под лед, если выдерживающий предел льда составляет 15 кПа?</p>
+        
+        <div class="step">
+          <div class="step-title">Шаг 1: Вес мальчика</div>
+          <div class="step-calc">F = 50 · 10 = 500 Н</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 2: Площадь в м² (делим на 10 000)</div>
+          <div class="step-calc">S = 300 ÷ 10000 = 0,03 м²</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 3: Давление человека</div>
+          <div class="step-calc">p = 500 ÷ 0,03 = 16667 Па ≈ 16,7 кПа</div>
+        </div>
+        <div class="answer-box">
+          Анализ: 16,7 кПа &gt; 15 кПа. Мальчик <b>провалится</b> под лед.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-num">2</div>
+      <div>
+        <div class="topic-title">Давление в жидкостях и газах</div>
+        <div class="topic-meta">Закон Паскаля и гидростатическое давление</div>
+      </div>
+    </div>
+    <div class="topic-body">
+      Жидкости и газы передают оказываемое на них давление во всех направлениях одинаково (Закон Паскаля). Из-за силы тяжести внутри жидкости возникает собственное давление, зависящее от глубины.
+
+      <div class="formula-box">
+        <b>p = ρ · g · h</b><br>
+        • <b>ρ (ро)</b> — плотность жидкости (воды = 1000 кг/м³, керосина = 800 кг/м³)<br>
+        • <b>h</b> — глубина, отсчитываемая от поверхности вниз (м)
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 3. Давление в океане</div>
+        <p style="margin-bottom:12px;">На какой глубине в море давление со стороны морской воды (плотность 1030 кг/м³) составит 412 кПа?</p>
+        
+        <div class="step">
+          <div class="step-title">Шаг 1: СИ</div>
+          <div class="step-calc">p = 412 кПа = 412000 Па</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 2: Выражаем глубину h</div>
+          Выводим из формулы: h = p ÷ (ρ · g)<br>
+          <div class="step-calc">h = 412000 ÷ (1030 · 10) = 412000 ÷ 10300 = 40 м</div>
+        </div>
+        <div class="answer-box">
+          Ответ: <b>40 метров</b>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 4. Карточка с U-образным манометром</div>
+        <p style="margin-bottom:12px;">В открытом U-образном манометре налита ртуть (ρ = 13600 кг/м³). Левое колено подключено к резервуару с газом, правое открыто в атмосферу. Ртуть в правом колене выше на 5 см. Каково избыточное давление газа?</p>
+        
+        <div class="step">
+          <div class="step-title">Решение:</div>
+          Разность уровней жидкости показывает, насколько давление газа отличается от атмосферного:<br>
+          <div class="step-calc">h = 5 см = 0,05 м</div><br>
+          <div class="step-calc">p = 13600 · 10 · 0,05 = 6800 Па</div>
+        </div>
+        <div class="answer-box">
+          Ответ: газ давит сильнее атмосферы на <b>6,8 кПа</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-num">3</div>
+      <div>
+        <div class="topic-title">Сила Архимеда и Мензурки</div>
+        <div class="topic-meta">Выталкивание тел и объёмы</div>
+      </div>
+    </div>
+    <div class="topic-body">
+      Выталкивающая сила действует на любое тело в жидкости и направлена вверх. Она равна весу той жидкости, которую это тело вытеснило.
+
+      <div class="formula-box">
+        <b>F_А = ρ_жидк · g · V_погр</b><br>
+        • <b>V_погр</b> — строго объём той части, которая находится под водой!
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 5. Задача с мензуркой (из фото)</div>
+        <p style="margin-bottom:12px;">В мензурку налито 150 см³ воды. После полного погружения металлической детали уровень воды поднялся до 230 см³. Найдите силу Архимеда, действующую на деталь.</p>
+        
+        <div class="step">
+          <div class="step-title">Шаг 1: Находим объём детали</div>
+          Объём детали равен объёму вытесненной воды:<br>
+          <div class="step-calc">V = 230 - 150 = 80 см³</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 2: Перевод см³ в м³ (делим на 1 000 000)</div>
+          В одном м³ миллион см³!<br>
+          <div class="step-calc">V = 80 ÷ 1000000 = 0,00008 м³</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 3: Расчёт силы</div>
+          <div class="step-calc">F_А = 1000 · 10 · 0,00008 = 0,8 Н</div>
+        </div>
+        <div class="answer-box">
+          Ответ: <b>0,8 Н</b>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-title">Задача 6. Плавание деревянного бруска</div>
+        <p style="margin-bottom:12px;">Брусок объёмом 0,005 м³ плавает на поверхности воды. Плотность дерева 600 кг/м³. Какой объём бруска находится под водой?</p>
+        
+        <div class="step">
+          <div class="step-title">Шаг 1: Сила тяжести бруска</div>
+          Сначала найдём массу: m = ρ_дерева · V = 600 · 0,005 = 3 кг.<br>
+          Сила тяжести: <div class="step-calc">F_тяж = 30 Н</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 2: Условие плавания</div>
+          Так как тело плавает, сила Архимеда равна силе тяжести: <div class="step-calc">F_А = F_тяж = 30 Н</div>
+        </div>
+        <div class="step">
+          <div class="step-title">Шаг 3: Объём погруженной части</div>
+          <div class="step-calc">V_погр = F_А ÷ (ρ_воды · g) = 30 ÷ 10000 = 0,003 м³</div>
+        </div>
+        <div class="answer-box">
+          Вывод: Из 0,005 м³ бруска под водой находится <b>0,003 м³</b> (а 0,002 м³ торчит сверху).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-num">✓</div>
+      <div>
+        <div class="topic-title">Итог дня — главные ловушки</div>
+      </div>
+    </div>
+    <div class="topic-body">
+      <ul>
+        <li><b>Площадь:</b> см² в м² → делим на <b>10 000</b>.</li>
+        <li><b>Объём:</b> см³ в м³ → делим на <b>1 000 000</b>.</li>
+        <li><b>Давление жидкостей:</b> зависит только от глубины <b>h</b> и плотности. Форма сосуда и масса воды на дно не влияют!</li>
+        <li><b>Сила Архимеда:</b> если тело плавает на поверхности, не бери весь его объём, ищи только погружённую часть.</li>
+      </ul>
+      
+      <div class="try-task">
+        <b>Потренируйся сама:</b><br>
+        Тело массой 2 кг полностью погрузили в воду. Объём вытесненной воды равен 1,5 литра (0,0015 м³). Утонет ли тело?<br><br>
+        <i>F_тяж = 2 · 10 = 20 Н</i><br>
+        <i>F_А = 1000 · 10 · 0,0015 = 15 Н</i><br>
+        <i>F_А &lt; F_тяж → <b>Да, тело утонет</b>.</i>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
